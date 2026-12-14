@@ -335,6 +335,9 @@ def _(cmap, intr_pooled, non_intr_pooled, plt, resp_df_pooled):
     _cbar_ax.invert_yaxis()
     plt.subplots_adjust(hspace=0.45, wspace=0.1)
 
+    plt.savefig('/Users/katyabbott/Documents/MIT_WHOI_Joint_Program/Research_Projects/Microbial_respiration_CALYPSO/Manuscript/Figures/'\
+                'PDF_vector_figures/respiration_correlations_figure_withSA_CT.pdf', dpi=300, bbox_inches='tight', format='pdf')
+
     plt.show()
     return (cp_2,)
 
@@ -427,7 +430,7 @@ def _(cmocean, colors, intr_pooled, non_intr_pooled, np, plt, resp_df_pooled):
     _ax.scatter(-non_intr_6['Mean_rate'], non_intr_6['Depth'], label='Background', s=150, c=non_intr_6['SIGMA0'], cmap=cmocean.cm.dense, vmin=_vmin, vmax=_vmax, zorder=4)
     cp_3 = _ax.scatter(-intr_6['Mean_rate'], intr_6['Depth'], label='Intrusion', edgecolor='black', s=150, c=intr_6['SIGMA0'], cmap=cmocean.cm.dense, vmin=_vmin, vmax=_vmax, marker='d', linewidth=1.5, zorder=6)
     _ax.set_ylim(550, -8)
-    _ax.set_xlabel('Respiration rate ($\\mu$mol O$_2$ L$^{-1}$ day$^{-1}$)', fontsize=18)
+    _ax.set_xlabel('Respiration rate \n($\\mu$mol O$_2$ L$^{-1}$ day$^{-1}$)', fontsize=18)
     _ax.set_ylabel('Depth (m)', fontsize=18)
     _ax.legend(fontsize=16, facecolor='gainsboro', framealpha=1)
     _ax.grid(lw=0.5, c='gray', alpha=0.25)
@@ -446,7 +449,7 @@ def _(cmocean, colors, intr_pooled, non_intr_pooled, np, plt, resp_df_pooled):
     _ax.yaxis.tick_right()
     _ax.yaxis.set_label_position('right')
     _ax.set_xticks([0, 0.5, 1, 1.5], labels=[0, 0.5, 1, 1.5])
-    _cbar = _fig.colorbar(cp_3, ax=_ax, extend='max', label='Depth (m)', orientation='horizontal', pad=0.15)
+    _cbar = _fig.colorbar(cp_3, ax=_ax, extend='max', label='Depth (m)', orientation='horizontal', pad=0.18)
     _cbar.set_label(label='$\\sigma_{\\theta}$ (kg m$^{-3}$)', size=18)
     _vmin = 0
     _vmax = 300
@@ -454,9 +457,9 @@ def _(cmocean, colors, intr_pooled, non_intr_pooled, np, plt, resp_df_pooled):
     _ax.scatter(-df_6[df_6['Cast_number'] == 1]['Mean_rate'], df_6[df_6['Cast_number'] == 1]['SIGMA0'], label='Cast 1', marker='*', s=300, edgecolor='black', linewidth=1.3, c=df_6[df_6['Cast_number'] == 1]['Depth'], cmap=cmocean.cm.deep, vmin=_vmin, vmax=_vmax, zorder=5)
     _ax.scatter(-non_intr_6['Mean_rate'], non_intr_6['SIGMA0'], label='Background', s=150, c=non_intr_6['Depth'], cmap=cmocean.cm.deep, vmin=_vmin, vmax=_vmax, linewidth=1.5, zorder=4)
     cp_3 = _ax.scatter(-intr_6['Mean_rate'], intr_6['SIGMA0'], label='Aphotic Chl max (ACM)', edgecolor='black', s=150, c=intr_6['Depth'], cmap=cmocean.cm.deep, vmin=_vmin, vmax=_vmax, linewidth=1.5, marker='d', zorder=6)
-    _cbar = plt.colorbar(cp_3, ax=_ax, extend='max', label='Depth (m)', orientation='horizontal', pad=0.15)
+    _cbar = plt.colorbar(cp_3, ax=_ax, extend='max', label='Depth (m)', orientation='horizontal', pad=0.18)
     _cbar.set_label(label='Depth (m)', size=18)
-    _ax.set_xlabel('Respiration rate ($\\mu$mol O$_2$ L$^{-1}$ day$^{-1}$)', fontsize=18)
+    _ax.set_xlabel('Respiration rate \n ($\\mu$mol O$_2$ L$^{-1}$ day$^{-1}$)', fontsize=18)
     _ax.set_ylabel('Potential density anomaly (kg m$^{-3}$)', fontsize=18)
     _ax.set_xticks([0, 0.5, 1, 1.5], labels=[0, 0.5, 1, 1.5])
     _ax.set_ylim(29.11, 28.72)
@@ -464,9 +467,12 @@ def _(cmocean, colors, intr_pooled, non_intr_pooled, np, plt, resp_df_pooled):
     _ax.patch.set_edgecolor('black')
     _ax.patch.set_linewidth(1)
     plt.subplots_adjust(wspace=0.65)
-    _labels = ['B', 'C']
+    _labels = ['A', 'B']
     for _i, _ax in enumerate(_axes):
-        _ax.text(-0.1, -0.1, _labels[_i], weight='bold', fontsize=24, transform=_ax.transAxes)
+        _ax.text(-0.1, -0.15, _labels[_i], weight='bold', fontsize=24, transform=_ax.transAxes)
+
+        plt.savefig('/Users/katyabbott/Documents/MIT_WHOI_Joint_Program/Research_Projects/Microbial_respiration_CALYPSO/Manuscript/Figures/'\
+                'PDF_vector_figures/respiration_rate_vs_density_depth.pdf', dpi=300, bbox_inches='tight', format='pdf')
 
     plt.show()
     return
@@ -512,8 +518,29 @@ def _(intr_pooled, non_intr_pooled, plt):
     plt.axvline(9.3, lw=0.75, c='grey')
     plt.grid(alpha=0.5, lw=0.25)
 
+    # _ax.text(.78, .175, f'n={intr_pooled.shape[0]}', # this is easier way to get all picoeuk samples
+    #         transform=_fig.transFigure,
+    #          fontsize=15,
+    #         bbox=dict(facecolor='white', edgecolor='none', boxstyle='round,pad=.1'))
+
+    plt.savefig('/Users/katyabbott/Documents/MIT_WHOI_Joint_Program/Research_Projects/Microbial_respiration_CALYPSO/Manuscript/Figures/'\
+                'PDF_vector_figures/respiration_binned_by_depth_box_plots.pdf', dpi=300, bbox_inches='tight', format='pdf')
+
     plt.show()
     return intr_13, non_intr_13
+
+
+@app.cell
+def _(intr_pooled):
+    print(intr_pooled.shape[0])
+    return
+
+
+@app.cell
+def _(non_intr_pooled):
+    print(non_intr_pooled[(non_intr_pooled['Depth'] >= 50)
+        &(non_intr_pooled['Depth'] <= 250)].shape[0])
+    return
 
 
 @app.cell
@@ -631,7 +658,36 @@ def _(depth_bins, new_labels, plt, resp_df_c1, resp_df_noc1):
     #plt.savefig('figures/Respiration_Cast1_box_plots.png', dpi=300, bbox_inches='tight')
     _ax.patch.set_linewidth(1)
 
+    _ax.text(.78, .175, f'n={resp_df_noc1.shape[0]}', # this is easier way to get all picoeuk samples
+            transform=_fig.transFigure,
+             fontsize=15,
+            bbox=dict(facecolor='white', edgecolor='none', boxstyle='round,pad=.1'))
+
+    plt.savefig('/Users/katyabbott/Documents/MIT_WHOI_Joint_Program/Research_Projects/Microbial_respiration_CALYPSO/Manuscript/Figures/'\
+                'PDF_vector_figures/binned_respiration_deep_convection.pdf', dpi=300, bbox_inches='tight', format='pdf')
+
     plt.show()
+    return
+
+
+@app.cell
+def _(resp_df_noc1):
+    resp_df_noc1.shape
+    return
+
+
+@app.cell
+def _():
+    return
+
+
+@app.cell
+def _():
+    return
+
+
+@app.cell
+def _():
     return
 
 

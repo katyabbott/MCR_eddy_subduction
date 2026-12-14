@@ -943,25 +943,8 @@ def _():
     return (AutoMinorLocator,)
 
 
-@app.cell
-def _(
-    AutoMinorLocator,
-    bacteria_key_5,
-    carbon_key_2,
-    df_p,
-    df_p_all,
-    func1,
-    func2_1,
-    np,
-    plt,
-    popt1_avg,
-    popt2_avg,
-    pred_resp_per_cell_avg_func1,
-    pred_resp_per_cell_avg_func2,
-    r2_score,
-    xdata_avg_func1,
-    ydata_avg,
-):
+app._unparsable_cell(
+    r"""
     markersize = 145
     fontsize = 15
     fig_2 = plt.figure(figsize=(11, 18), constrained_layout=True, dpi=300)
@@ -998,6 +981,7 @@ def _(
     ax3.text(1.65, 0.325, '$\\mathcal{R}$ $\\sim \\frac{OM}{OM + K_{OM}}$' + '\n\n' + 'r$^2$=' + str(np.round(coefficient_of_det_1, 2)), horizontalalignment='right', fontsize=fontsize, verticalalignment='center', zorder=10, bbox=dict(facecolor='gainsboro', alpha=1))
     # we want a constant Chl to C ratio
     coefficient_of_det_1 = r2_score(ydata_avg, pred_resp_per_cell_avg_func2)
+    pearson_p_value_1 = 
     # ax1.plot(np.arange(0.01, 50), 1e6*func2((np.arange(.01, 50),0*np.arange(.01, 50)), popt2_avg[0], popt2_avg[1], popt2_avg[2]), color='deeppink', 
     #          ls='dashed', lw=3, zorder=-2)
     # ax1.text(40, .625, 'Chl:OM=0',horizontalalignment='center', verticalalignment='center', zorder=10, fontsize=14,
@@ -1054,7 +1038,9 @@ def _(
     plt.subplots_adjust(hspace=0.3, wspace=0.45)
 
     plt.show()
-    return (LinearSegmentedColormap,)
+    """,
+    name="_"
+)
 
 
 @app.cell
@@ -1176,7 +1162,179 @@ def _(
     #plt.savefig('../../Respiration/Notebooks/AutoBOD_rate_analysis/figures/Monod_and_revised_Monod_fit_C_Chl_4_panel_figure_060326.png', dpi=300, bbox_inches='tight')
     plt.subplots_adjust(hspace=0.27, wspace=0.8)
 
+    # plt.savefig('/Users/katyabbott/Documents/MIT_WHOI_Joint_Program/Research_Projects/Microbial_respiration_CALYPSO/Manuscript/Figures/'\
+    #             'PDF_vector_figures/Fig6_substrate_availability.pdf', dpi=300, bbox_inches='tight', format='pdf')
+
     plt.show()
+    return
+
+
+@app.cell
+def _(
+    AutoMinorLocator,
+    LinearSegmentedColormap,
+    bacteria_key_5,
+    carbon_key_2,
+    df_p,
+    df_p_all,
+    func1,
+    func2_1,
+    np,
+    pearsonr,
+    plt,
+    popt1_avg,
+    popt2_avg,
+    pred_resp_per_cell_avg_func1,
+    pred_resp_per_cell_avg_func2,
+    r2_score,
+    ug_umol_conversion,
+    xdata_avg_func1,
+    ydata_avg,
+):
+    def _():
+        markersize_1 = 145
+        fontsize_1 = 15
+
+        # Create figure and subpanels
+        fig_3 = plt.figure(figsize=(10, 18), dpi=100)
+        gs_1 = fig_3.add_gridspec(3, 28, height_ratios=(1.0, 1, 1))
+
+        ax1_1 = fig_3.add_subplot(gs_1[0, :27])
+
+        cax1_1 = fig_3.add_subplot(gs_1[0, 27:28])
+
+        ax3_1 = fig_3.add_subplot(gs_1[1, :14])
+
+        ax4_1 = fig_3.add_subplot(gs_1[1, 14:])
+
+        ax5_1 = fig_3.add_subplot(gs_1[2, 7 - 5:21 + 5])
+
+        hex_colors_1 = ['#603607', '#cb9b4e', '#f5eace', '#81bc41', '#2e6e18']
+        cmap_2 = LinearSegmentedColormap.from_list('mycmap', hex_colors_1)
+
+        # Subplot A
+        cp_1 = ax1_1.scatter(xdata_avg_func1 * ug_umol_conversion, ydata_avg * 1000000.0, s=160, c=df_p['CHLA'] / df_p[carbon_key_2], vmin=0, vmax=0.06, cmap=cmap_2, label='Observations', clip_on=False, zorder=10)
+        ax1_1.set_xlabel('Estimated bioavailable organic carbon (POC minus  \n non-photosynthetic bacterial carbon as proxy) ($\\mu$mol C L$^{-1}$)', fontsize=fontsize_1)
+        ax1_1.set_ylabel('Abundance-normalized resp. rate\n' + '(pmol O$_2$ cell$^{-1}$ day$^{-1}$)', fontsize=fontsize_1)
+
+        c_x_array = np.arange(0.01, 15, 0.05)
+        ax1_1.plot(c_x_array, 1000000.0 * func1(c_x_array / ug_umol_conversion, popt1_avg[0], popt1_avg[1]), color='orange', alpha=1, lw=6, zorder=-1, label='$\\mathcal{R}$ = $y_{C} ~\\frac{C}{C + K_{C}}$')
+
+        ax1_1.plot(c_x_array, 1000000.0 * func2_1((c_x_array / ug_umol_conversion, 0 * c_x_array / ug_umol_conversion), popt2_avg[0], popt2_avg[1], popt2_avg[2]), color='deeppink', ls='solid', lw=3, zorder=-2)
+        ax1_1.text(3.5, 0.625, 'Chl:C=0', horizontalalignment='center', verticalalignment='center', zorder=10, fontsize=14, bbox=dict(facecolor='white', edgecolor='deeppink', alpha=1))
+
+        ax1_1.plot(c_x_array, 1000000.0 * func2_1((c_x_array / ug_umol_conversion, 0.06 * c_x_array / ug_umol_conversion), popt2_avg[0], popt2_avg[1], popt2_avg[2]), color='deeppink', ls='solid', lw=3, zorder=-2)
+        ax1_1.text(3.5, 1.35, 'Chl:C=0.06', horizontalalignment='center', verticalalignment='center', zorder=10, fontsize=14, bbox=dict(facecolor='white', edgecolor='deeppink', alpha=1))
+
+        ax1_1.plot(c_x_array, 1000000.0 * func2_1((c_x_array / ug_umol_conversion, 0.03 * c_x_array / ug_umol_conversion), popt2_avg[0], popt2_avg[1], popt2_avg[2]), color='deeppink', ls='solid', lw=3, zorder=-2)
+        ax1_1.text(3.5, 1.0, 'Chl:C=0.03', horizontalalignment='center', verticalalignment='center', zorder=10, fontsize=14, bbox=dict(facecolor='white', edgecolor='deeppink', alpha=1))
+
+        ax1_1.plot([], [], ls='solid', c='deeppink', lw=3, label='$\\mathcal{R}$ = $y_{C} \\left(1 + A_0 \\frac{Chl}{C}\\right)\\frac{C}{C + K_{C}}$')
+        ax1_1.legend(loc='lower right', framealpha=1, fontsize=14, facecolor='gainsboro')
+
+        # Colorbar (cax1_1)
+        cbar_1 = plt.colorbar(cp_1, cax=cax1_1, extend='max', pad=-20, orientation='vertical')
+        cbar_1.ax.tick_params(labelsize=fontsize_1)
+        cbar_1.set_label(label='Chl:C', fontsize=fontsize_1)
+
+        ax1_1.set_xlim(0, 4)
+        ax1_1.set_ylim(0, 1.4)
+        # we want a constant Chl to C ratio
+        ax1_1.grid(alpha=0.5, zorder=-10)
+
+        # Subplot B
+        ax3_1.scatter(ydata_avg * 1000000.0, pred_resp_per_cell_avg_func1 * 1000000.0, s=markersize_1, cmap=cmap_2, vmin=0, vmax=0.075, edgecolor='black', c='orange', zorder=10)
+        ax3_1.plot([], [], c='k', ls='dashed', lw=3, label='1:1 line')
+        ax3_1.legend(bbox_to_anchor=(0.375, 0.125), loc='center', framealpha=1, facecolor='gainsboro', fontsize=14)
+
+        coefficient_of_det_1 = r2_score(ydata_avg, pred_resp_per_cell_avg_func1)
+        pvalue1 = pearsonr(ydata_avg, pred_resp_per_cell_avg_func1).pvalue
+        print(pearsonr(ydata_avg, pred_resp_per_cell_avg_func1).statistic**2)
+        ax3_1.text(1.65, 0.35, '$\\mathcal{R}$ $\\sim \\frac{C}{C + K_{C}}$' + '\n\n' + 'r$^2$=' + str(np.round(coefficient_of_det_1, 2)) + '\n' + 'p='+str(np.round(pvalue1,3)), horizontalalignment='right', fontsize=fontsize_1, verticalalignment='center', zorder=10, bbox=dict(facecolor='gainsboro', alpha=1))
+
+        # Subplot C
+        ax4_1.scatter(ydata_avg * 1000000.0, pred_resp_per_cell_avg_func2 * 1000000.0, s=markersize_1, cmap=cmap_2, vmin=0, vmax=0.075, c='deeppink', edgecolor='black', zorder=10)
+
+        coefficient_of_det_2 = r2_score(ydata_avg, pred_resp_per_cell_avg_func2)
+        pvalue2 = pearsonr(ydata_avg, pred_resp_per_cell_avg_func2).pvalue
+        print(pearsonr(ydata_avg, pred_resp_per_cell_avg_func2).statistic**2)
+    
+        ax4_1.text(1.65,  0.35, '$\\mathcal{R}$ $\\sim \\left(1 + \\frac{Chl}{C}\\right)\\frac{C}{C + K_{C}}$' + '\n\n' + 'r$^2$=' + str(np.round(coefficient_of_det_2, 2)) + '\n' + 'p='+str(np.round(pvalue2,3)), horizontalalignment='right', fontsize=fontsize_1, verticalalignment='center', zorder=10, bbox=dict(facecolor='gainsboro', alpha=1))
+
+        # Subplot D
+        pred_resp_all_data_1 = func2_1(df_p_all[[carbon_key_2, 'CHLA']].values.T, popt2_avg[0], popt2_avg[1], popt2_avg[2])
+
+        ax5_1.scatter(-df_p_all['Mean_rate'], pred_resp_all_data_1 * df_p_all[bacteria_key_5], s=markersize_1, cmap=cmap_2, vmin=0, vmax=0.075, c='darkgray', label='Aphotic non-intrusion', zorder=9)
+        ax5_1.scatter(ydata_avg * df_p[bacteria_key_5], pred_resp_per_cell_avg_func2 * df_p[bacteria_key_5], s=markersize_1, cmap=cmap_2, vmin=0, vmax=0.075, label='Intrusion+euphotic', c='#ff92cd', edgecolor='black', zorder=10)
+
+        coefficient_of_det_3 = r2_score(ydata_avg * df_p[bacteria_key_5], pred_resp_per_cell_avg_func2 * df_p[bacteria_key_5])
+        pvalue3 = pearsonr(ydata_avg * df_p[bacteria_key_5], pred_resp_per_cell_avg_func2 * df_p[bacteria_key_5]).pvalue
+        print(pearsonr(ydata_avg * df_p[bacteria_key_5], pred_resp_per_cell_avg_func2 * df_p[bacteria_key_5]).statistic**2)
+    
+    
+        ax5_1.text(1.4, 0.175, '$\\mathcal{R}_B$ $\\sim B \\left(1 + \\frac{Chl}{C}\\right)\\frac{C}{C + K_{C}}$' + '\n\n' + 'r$^2$=' + str(np.round(coefficient_of_det_3, 2)) + ', p='+str(np.round(pvalue3,5)), horizontalalignment='right', fontsize=14, verticalalignment='center', zorder=10, bbox=dict(facecolor='gainsboro', alpha=1))
+
+        ax5_1.legend(framealpha=1, facecolor='gainsboro', fontsize=14, loc='upper left')
+        ax5_1.grid()
+        ax5_1.plot(np.arange(0, 1.8, 0.1), np.arange(0, 1.8, 0.1), color='black', linestyle='dashed', linewidth=2, zorder=-1)
+        ax5_1.set_ylim(0, 1.2)
+        ax5_1.set_xlim(0, 1.45)
+        ax5_1.set_xlabel('Measured resp. rate \n ($\\mu$mol O$_2$ L$^{-1}$ day$^{-1}$)', fontsize=fontsize_1)
+        ax5_1.set_ylabel('Pred. resp. rate \n ($\\mu$mol O$_2$ L$^{-1}$ day$^{-1}$)', fontsize=fontsize_1)
+
+        # Formatting for panels B and C
+        for ax_3 in (ax3_1, ax4_1):
+            ax_3.plot(np.arange(0, 1.8, 0.1), np.arange(0, 1.8, 0.1), color='black', linestyle='dashed', linewidth=2, zorder=-2)
+            ax_3.set_ylim(0.2, 1.05)
+            ax_3.set_xlim(0.2, 1.7)
+            ax_3.grid(alpha=0.5)
+            if ax_3 != ax3_1:
+                ax_3.set_yticklabels([])
+            else:
+                ax_3.set_ylabel('Pred. abundance-norm. \n' + 'resp. rate ' + '(pmol O$_2$ cell$^{-1}$ day$^{-1}$)', fontsize=fontsize_1)
+            ax_3.set_xlabel('Measured abundance-norm. \n' + 'resp. rate ' + '(pmol O$_2$ cell$^{-1}$ day$^{-1}$)', fontsize=fontsize_1)
+
+        # Plot labels
+        labels_1 = ['A', 'B', 'C', 'D']
+        i_10 = 0
+        for ax_3 in (ax1_1, ax3_1, ax4_1, ax5_1):
+            ax_3.text(-0.07, -0.15, labels_1[i_10], weight='bold', fontsize=20, transform=ax_3.transAxes)
+            i_10 = i_10 + 1
+
+        # Formatting minor ticks
+        for ax_3 in (ax1_1, cax1_1):
+            ax_3.xaxis.set_minor_locator(AutoMinorLocator(5))
+        for ax_3 in (ax3_1, ax4_1, ax5_1):
+            ax_3.xaxis.set_minor_locator(AutoMinorLocator(2))
+        for ax_3 in (ax1_1, cax1_1, ax3_1, ax4_1, ax5_1):
+            ax_3.yaxis.set_minor_locator(AutoMinorLocator(2))
+
+        plt.subplots_adjust(hspace=0.27, wspace=0.8)
+
+        plt.savefig('/Users/katyabbott/Documents/MIT_WHOI_Joint_Program/Research_Projects/Microbial_respiration_CALYPSO/Manuscript/Figures/'\
+                     'PDF_vector_figures/Fig6_substrate_availability.pdf', dpi=300,
+                        bbox_inches='tight', format='pdf')
+        return plt.show()
+
+
+    _()
+    return
+
+
+@app.cell
+def _(pearsonr, pred_resp_per_cell_avg_func2, ydata_avg):
+    pearsonr(ydata_avg, pred_resp_per_cell_avg_func2).pvalue
+    return
+
+
+@app.cell
+def _(pearsonr, pred_resp_per_cell_avg_func2, ydata_avg):
+    pearsonr(ydata_avg, pred_resp_per_cell_avg_func2)
+    return
+
+
+@app.cell
+def _():
     return
 
 

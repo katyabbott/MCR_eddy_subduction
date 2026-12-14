@@ -98,7 +98,6 @@ def _(bact_fcm_df, pt_fcm_df):
 
     pt_noc1 = pt_fcm_df[pt_fcm_df['Cast'] != 1].copy()
     bact_noc1 = bact_fcm_df[bact_fcm_df['Cast'] != 1].copy()
-
     return bact_cast1, bact_noc1, pt_cast1, pt_noc1
 
 
@@ -247,6 +246,19 @@ def _(
         else:
             _ax.set_yticklabels([])
     plt.subplots_adjust(wspace=0.05)
+
+    _ax = _axes[0]
+    _ax.text(.3, .175, f'n={pt_noc1[pt_noc1['Alias'] == 'Syn'].shape[0]}', # this is easier way to get all picoeuk samples
+            transform=_fig.transFigure,
+            bbox=dict(facecolor='white', edgecolor='none', boxstyle='round,pad=.1'))
+
+    _ax = _axes[1]
+    _ax.text(.825, .175, f'n={bact_noc1.shape[0]}', # this is easier way to get all picoeuk samples
+            transform=_fig.transFigure,
+            bbox=dict(facecolor='white', edgecolor='none', boxstyle='round,pad=.1'))
+
+    plt.savefig('/Users/katyabbott/Documents/MIT_WHOI_Joint_Program/Research_Projects/Microbial_respiration_CALYPSO/Manuscript/Figures/'\
+                'PDF_vector_figures/picoplankton_bacteria_depth_structure_binned.pdf', dpi=300, bbox_inches='tight', format='pdf')
 
     plt.show()
     return
